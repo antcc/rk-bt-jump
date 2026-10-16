@@ -1,6 +1,6 @@
 # rk-bt-jump
 
-Bayesian one-sample functional test for the mean of a Gaussian process, using a reproducing kernel Hilbert space (RKHS) representation and reversible jump MCMC (RJMCMC) for posterior approximation.
+A Bayesian one-sample functional test for the mean of a Gaussian process, using a reproducing kernel Hilbert space (RKHS) representation and reversible jump MCMC (RJMCMC) for posterior approximation. For more details about the model and the implementation, see [the accompanying article](https://arxiv.org/abs/2610.05512).
 
 ## Model overview
 
