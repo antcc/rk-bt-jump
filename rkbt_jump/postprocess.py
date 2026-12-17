@@ -64,6 +64,7 @@ def summarize_posterior(
             active = inds_chain[s, w]
             idx = likelihood.ts.tau_to_grid_index(tau_chain[s, w, active])
             stats = likelihood.stats_from_indices(idx)
+            idx = stats.idx_tau  # recover ordered indices
 
             psi_val = stats.psi_spike
             if np.isfinite(psi_val):
@@ -145,6 +146,7 @@ def posterior_draws_b_and_mu(
         tau_active = flat_tau[idx_chain, active]
         idx_tau = likelihood.ts.tau_to_grid_index(tau_active)
         stats = likelihood.stats_from_indices(idx_tau)
+        idx_tau = stats.idx_tau  # recover ordered indices
 
         psi_draws[i] = stats.psi_spike
         p_draws[i] = idx_tau.size
