@@ -239,9 +239,9 @@ def global_f_test(
         boot_means = X_boot.mean(axis=1) - mean_x  # (nboot, ngrid)
         mean_sq = np.sum(boot_means**2, axis=1)  # (nboot,)
         # OAS shrinkage preserves tr(cov), so tr(cov_OAS) = tr(cov_emp).
-        # Vectorize: tr(cov_emp) = ||X_c||_F^2 / (n-1)
+        # Vectorize: tr(cov_emp) = ||X_c||_F^2 / n
         Xc_boot = X_boot - X_boot.mean(axis=1, keepdims=True)
-        trK_boot = np.sum(Xc_boot**2, axis=(1, 2)) / (n - 1)
+        trK_boot = np.sum(Xc_boot**2, axis=(1, 2)) / n
         stat_boot = np.where(trK_boot > 0, n * mean_sq / trK_boot, 0.0)
         p_val = (1.0 + np.sum(stat_boot >= stat)) / (nboot + 1)
 
